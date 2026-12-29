@@ -1,0 +1,113 @@
+name: Auto-Update Football Data & Deploy
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Live Football Data
+        env:
+          API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request, datetime
+
+          key = os.environ.get("API_KEY", "").strip()
+          leagues = ["PL", "PD", "SA", "BL1", "FL1", "CL"]
+          out = {"updated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "leagues": {}}
+
+          def get_json(url):
+              req = urllib.request.Request(url, headers={"X-Auth-Token": key})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return json.loads(r.read().decode())
+
+          for code in leagues:
+              try:
+                  st_data = get_json(f"https://football-data.org{code}/standings")
+                  table = []
+                  for s in st_data.get("standings", []):
+                      if s.get("type") == "TOTAL":
+                          for row in s.get("table", []):
+                              table.append({
+                                  "pos": row["position"],
+                                  "team": row["team"]["shortName"] or row["team"]["name"],
+                                  "p": row["playedGames"],
+                                  "w": row["won"],
+                                  "d": row["draw"],
+                                  "l": row["lost"],
+                                  "gd": row["goalDifference"],
+                                  "pts": row["points"]
+                              })
+                          break
+
+                  fx_data = get_json(f"https://football-data.org{code}/matches")
+                  all_m = fx_data.get("matches", [])
+                  finished = [m for m in all_m if m["status"] == "FINISHED"][-8:]
+                  upcoming = [m for m in all_m if m["status"] != "FINISHED"][:12]
+                  fixtures = []
+                  for m in finished + upcoming:
+                      h = m["homeTeam"]["shortName"] or m["homeTeam"]["name"]
+                      a = m["awayTeam"]["shortName"] or m["awayTeam"]["name"]
+                      sc = f"{m['score']['fullTime']['home']} - {m['score']['fullTime']['away']}" if m["status"] == "FINISHED" else "vs"
+                      fixtures.append({
+                          "home": h,
+                          "away": a,
+                          "status": m["status"],
+                          "date": m["utcDate"][:10],
+                          "score": sc
+                      })
+
+                  sc_data = get_json(f"https://football-data.org{code}/scorers?limit=10")
+                  scorers = []
+                  for item in sc_data.get("scorers", []):
+                      scorers.append({
+                          "player": item["player"]["name"],
+                          "team": item["team"]["shortName"] or item["team"]["name"],
+                          "goals": item.get("goals", 0),
+                          "assists": item.get("assists")
+                      })
+
+                  if table:
+                      out["leagues"][code] = {"standings": table, "fixtures": fixtures, "scorers": scorers}
+              except Exception as e:
+                  print(f"Skip {code}: {e}")
+
+          if out["leagues"]:
+              with open("data.json", "w", encoding="utf-8") as f:
+                  json.dump(out, f, ensure_ascii=False)
+          EOF
+
+      - name: Save Updated Data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f data.json ]; then
+            git add data.json
+            git commit -m "Auto-update football stats" || true
+            git push || true
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
