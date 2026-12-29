@@ -136,3 +136,22 @@ function renderSimTable(){
   });
   clone.sort((a,b)=>b.pts-a.pts||b.gd-a.gd);
   document.getElementById('tbl-sim').innerHTML=`<tr><th>Sim #</th><th>Club</th><th>MP</th><th>GD</th><th>Sim Pts</th></tr>`+
+        clone.map((r,idx)=>`<tr><td class="pos">${idx+1}</td><td>${r.team}</td><td>${r.p}</td><td>${r.gd>0?'+'+r.gd:r.gd}</td><td style="color:var(--acc)"><b>${r.pts}</b></td></tr>`).join('');
+}
+function renderH2H(){
+  const L=getL(),a=L.standings.find(x=>x.team===document.getElementById('tA').value),b=L.standings.find(x=>x.team===document.getElementById('tB').value);
+  if(!a||!b)return;
+  document.getElementById('h2h-out').innerHTML=`<table><tr><th>Metric</th><th>${a.team}</th><th>${b.team}</th></tr>
+    <tr><td>League Rank</td><td>#${a.pos}</td><td>#${b.pos}</td></tr>
+    <tr><td>Points</td><td><b>${a.pts}</b></td><td><b>${b.pts}</b></td></tr>
+    <tr><td>Wins / Draws / Losses</td><td>${a.w}/${a.d}/${a.l}</td><td>${b.w}/${b.d}/${b.l}</td></tr>
+    <tr><td>Goal Difference</td><td>${a.gd}</td><td>${b.gd}</td></tr>
+    <tr><td>Points Per Game</td><td>${(a.pts/(a.p||1)).toFixed(2)}</td><td>${(b.pts/(b.p||1)).toFixed(2)}</td></tr></table>`;
+}
+document.querySelectorAll('#leagues .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#leagues .btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');curL=b.dataset.l;renderAll();});
+document.querySelectorAll('#tabs .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs .btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));b.classList.add('active');document.getElementById('p-'+b.dataset.t).classList.add('active');});
+load();
+</script>
+</body>
+</html>
+
