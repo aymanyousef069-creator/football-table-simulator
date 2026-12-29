@@ -2,46 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Live Football Hub — Fixtures, Standings, Top Scorers & Qualification Simulator</title>
-<meta name="description" content="All-in-one interactive football hub: live fixtures, updated league standings, top scorers, head-to-head stats, and real-time qualification simulator.">
+<title>Global Football Hub — News, Pundit Opinions, Fixtures, Standings & Simulator</title>
+<meta name="description" content="Complete football hub: live news, commentator & analyst opinions, match previews, standings, top scorers, and interactive table simulator.">
 <style>
 :root{--bg:#0b1120;--card:#151f32;--txt:#f8fafc;--mut:#94a3b8;--acc:#10b981;--acc2:#38bdf8;--brd:#26334d;--win:#10b981;--drw:#f59e0b;--los:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:var(--bg);color:var(--txt);line-height:1.5}
-header{background:linear-gradient(135deg,#0b1120,#151f32);padding:1.8rem 1rem;text-align:center;border-bottom:1px solid var(--brd)}
-h1{font-size:1.65rem;color:var(--acc);margin-bottom:.35rem}
-.sub{color:var(--mut);max-width:650px;margin:0 auto 1rem;font-size:.9rem}
+body{background:var(--bg);color:var(--txt);line-height:1.6}
+header{background:linear-gradient(135deg,#0b1120,#151f32);padding:1.6rem 1rem;text-align:center;border-bottom:1px solid var(--brd)}
+h1{font-size:1.6rem;color:var(--acc);margin-bottom:.3rem}
+.sub{color:var(--mut);max-width:680px;margin:0 auto .8rem;font-size:.88rem}
 .upd{font-size:.75rem;color:var(--acc2);background:#0f172a;display:inline-block;padding:.25rem .75rem;border-radius:99px;border:1px solid var(--brd)}
-.tabs,.leagues{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:1rem auto;max-width:1100px;padding:0 1rem}
-.btn{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:.5rem .95rem;border-radius:99px;cursor:pointer;font-size:.84rem;font-weight:600;transition:.2s}
+.tabs,.leagues{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.9rem auto;max-width:1100px;padding:0 .8rem}
+.btn{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:.48rem .9rem;border-radius:99px;cursor:pointer;font-size:.82rem;font-weight:600;transition:.2s}
 .btn.active,.btn:hover{background:var(--acc);color:#06281e;border-color:var(--acc)}
 .leagues .btn.active{background:var(--acc2);color:#082032;border-color:var(--acc2)}
-.ad-box{display:flex;justify-content:center;margin:1rem auto;min-height:250px}
-.wrap{max-width:1100px;margin:1rem auto;padding:0 1rem}
+.ad-box{display:flex;justify-content:center;margin:.8rem auto;min-height:250px}
+.wrap{max-width:1100px;margin:.8rem auto;padding:0 .8rem}
 .panel{display:none}.panel.active{display:block}
 .card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:1rem;margin-bottom:1rem;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
-th,td{padding:.6rem .5rem;text-align:left;border-bottom:1px solid var(--brd)}
-th{color:var(--mut);font-size:.75rem;text-transform:uppercase}
-.pos{font-weight:700;width:32px}.ucl{color:var(--acc)}.rel{color:var(--los)}
-.match{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.75rem;border-bottom:1px solid var(--brd)}
+h2{font-size:1.1rem;color:var(--acc2);margin-bottom:.7rem;border-bottom:1px solid var(--brd);padding-bottom:.4rem}
+.art{padding:.8rem 0;border-bottom:1px solid var(--brd)}.art:last-child{border-bottom:none}
+.art h3{font-size:1rem;color:#fff;margin-bottom:.3rem}.art p{font-size:.86rem;color:#cbd5e1}
+.tag{display:inline-block;font-size:.7rem;background:#0f172a;color:var(--acc);padding:.15rem .5rem;border-radius:4px;margin-bottom:.3rem;border:1px solid var(--brd)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:500px}
+th,td{padding:.55rem .45rem;text-align:left;border-bottom:1px solid var(--brd)}
+th{color:var(--mut);font-size:.74rem;text-transform:uppercase}
+.pos{font-weight:700;width:30px}.ucl{color:var(--acc)}.rel{color:var(--los)}
+.match{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem;border-bottom:1px solid var(--brd)}
 .match:last-child{border-bottom:none}
-.teams{font-weight:600;font-size:.92rem;flex:1;min-width:200px}
-.score{background:#0b1120;padding:.25rem .65rem;border-radius:6px;font-weight:700;color:var(--acc2);font-size:.85rem}
-.sim-btns{display:flex;gap:.3rem}
-.sbtn{background:#0b1120;border:1px solid var(--brd);color:var(--mut);padding:.3rem .55rem;border-radius:6px;cursor:pointer;font-size:.76rem;font-weight:700}
-.sbtn.w.sel{background:var(--win);color:#000;border-color:var(--win)}
-.sbtn.d.sel{background:var(--drw);color:#000;border-color:var(--drw)}
-.sbtn.l.sel{background:var(--los);color:#fff;border-color:var(--los)}
-.h2h-box{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem}
-select{width:100%;background:#0b1120;border:1px solid var(--brd);color:#fff;padding:.6rem;border-radius:8px;font-size:.88rem}
-footer{text-align:center;padding:2rem 1rem;color:var(--mut);font-size:.78rem;border-top:1px solid var(--brd);margin-top:2rem}
+.teams{font-weight:600;font-size:.9rem;flex:1;min-width:190px}
+.score{background:#0b1120;padding:.22rem .6rem;border-radius:6px;font-weight:700;color:var(--acc2);font-size:.84rem}
+.sim-btns{display:flex;gap:.25rem}
+.sbtn{background:#0b1120;border:1px solid var(--brd);color:var(--mut);padding:.28rem .5rem;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700}
+.sbtn.w.sel{background:var(--win);color:#000}.sbtn.d.sel{background:var(--drw);color:#000}.sbtn.l.sel{background:var(--los);color:#fff}
+.h2h-box{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.8rem}
+select,input,textarea{width:100%;background:#0b1120;border:1px solid var(--brd);color:#fff;padding:.55rem;border-radius:8px;font-size:.86rem;margin-bottom:.5rem}
+footer{text-align:center;padding:1.8rem 1rem;color:var(--mut);font-size:.76rem;border-top:1px solid var(--brd);margin-top:1.5rem}
 </style>
 </head>
 <body>
 <header>
-  <h1>Live Football Hub &amp; Table Simulator</h1>
-  <p class="sub">Real-time fixtures, updated league standings, top scorers, head-to-head insights, and interactive qualification simulator.</p>
+  <h1>Global Football Hub — News, Pundits &amp; Live Simulator</h1>
+  <p class="sub">Breaking football news, commentator &amp; analyst opinions, tactical match previews, updated standings, top scorers, and live table simulator.</p>
   <div class="upd" id="upd">Auto-updated every 6 hours</div>
 </header>
 <div class="leagues" id="leagues">
@@ -53,11 +55,13 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mut);font-size:.78rem;bor
   <button class="btn" data-l="CL">Champions League</button>
 </div>
 <div class="tabs" id="tabs">
-  <button class="btn active" data-t="standings">Standings</button>
+  <button class="btn active" data-t="news">News &amp; Pundits</button>
+  <button class="btn" data-t="analysis">Match Previews</button>
+  <button class="btn" data-t="standings">Standings</button>
   <button class="btn" data-t="fixtures">Fixtures &amp; Results</button>
   <button class="btn" data-t="simulator">Table Simulator</button>
   <button class="btn" data-t="scorers">Top Scorers</button>
-  <button class="btn" data-t="h2h">Team Compare</button>
+  <button class="btn" data-t="h2h">Compare &amp; Fans</button>
 </div>
 <div class="ad-box">
 <script>
@@ -72,13 +76,18 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mut);font-size:.78rem;bor
 <script data-cfasync="false" src="https://bauval.org/22/a4a8dc9ef5d4a6e341a4027ff859accb"></script>
 </div>
 <div class="wrap">
-  <div class="panel active" id="p-standings"><div class="card"><table id="tbl-standings"></table></div></div>
+  <div class="panel active" id="p-news">
+    <div class="card"><h2>Analyst &amp; Commentator Desk</h2><div id="pundit-list"></div></div>
+    <div class="card"><h2>Latest Global Football Headlines (Auto-Synced)</h2><div id="news-list"></div></div>
+  </div>
+  <div class="panel" id="p-analysis"><div class="card"><h2>Tactical Match Previews &amp; Predictions</h2><div id="prev-list"></div></div></div>
+  <div class="panel" id="p-standings"><div class="card"><table id="tbl-standings"></table></div></div>
   <div class="panel" id="p-fixtures"><div class="card" id="list-fixtures"></div></div>
   <div class="panel" id="p-simulator">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem">
-        <span style="font-size:.85rem;color:var(--mut)">Predict upcoming results to see live table changes:</span>
-        <button class="btn" style="padding:.3rem .7rem;font-size:.75rem" onclick="resetSim()">Reset</button>
+        <span style="font-size:.84rem;color:var(--mut)">Predict upcoming results to see live table changes:</span>
+        <button class="btn" style="padding:.28rem .65rem;font-size:.74rem" onclick="resetSim()">Reset</button>
       </div>
       <div id="sim-matches"></div>
     </div>
@@ -86,20 +95,29 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mut);font-size:.78rem;bor
   </div>
   <div class="panel" id="p-scorers"><div class="card"><table id="tbl-scorers"></table></div></div>
   <div class="panel" id="p-h2h">
-    <div class="card">
+    <div class="card"><h2>Head-to-Head Club Comparison</h2>
       <div class="h2h-box"><select id="tA" onchange="renderH2H()"></select><select id="tB" onchange="renderH2H()"></select></div>
       <div id="h2h-out"></div>
     </div>
+    <div class="card"><h2>Fan Zone &amp; Matchday Opinions</h2>
+      <input id="fnName" placeholder="Your Name / Fan Handle">
+      <textarea id="fnMsg" rows="2" placeholder="Share your match prediction or tactical opinion..."></textarea>
+      <button class="btn active" onclick="addFan()">Post Opinion</button>
+      <div id="fan-list" style="margin-top:.8rem"></div>
+    </div>
   </div>
 </div>
-<footer>Automated Football Data Hub &bull; Updated Continuously &bull; Official Public Match Statistics</footer>
+<footer>Automated Global Football Hub &bull; News, Analysis &amp; Live Data &bull; Updated Every 6 Hours</footer>
 <script>
-const fallback={updated:"Live Sync Ready",leagues:{
+const fallback={updated:"Live Sync Ready",news:[
+  {title:"Title Race Intensifies Ahead of Crucial Weekend Fixtures",summary:"Top contenders prepare for high-stakes clashes as points margins tighten across Europe's major leagues.",date:"Latest"},
+  {title:"Midfield Control Emerges as Decisive Factor in Champions League",summary:"Tactical trends show high-pressing sides dominating possession and transition phases in knockout rounds.",date:"Latest"}
+],leagues:{
   PL:{standings:[{pos:1,team:"Liverpool",p:28,w:21,d:6,l:1,gd:42,pts:69},{pos:2,team:"Arsenal",p:28,w:17,d:8,l:3,gd:31,pts:59},{pos:3,team:"Nottingham Forest",p:28,w:16,d:6,l:6,gd:14,pts:54},{pos:4,team:"Chelsea",p:28,w:14,d:7,l:7,gd:17,pts:49},{pos:5,team:"Manchester City",p:28,w:14,d:5,l:9,gd:15,pts:47},{pos:6,team:"Newcastle United",p:28,w:14,d:5,l:9,gd:11,pts:47}],
   fixtures:[{home:"Arsenal",away:"Chelsea",status:"SCHEDULED",date:"Upcoming",score:"vs"},{home:"Liverpool",away:"Manchester City",status:"FINISHED",date:"Played",score:"2 - 0"},{home:"Newcastle United",away:"Nottingham Forest",status:"SCHEDULED",date:"Upcoming",score:"vs"}],
   scorers:[{player:"Mohamed Salah",team:"Liverpool",goals:27,assists:17},{player:"Erling Haaland",team:"Manchester City",goals:20,assists:3},{player:"Alexander Isak",team:"Newcastle United",goals:19,assists:5}]}
 }};
-let db=fallback,curL="PL",preds={};
+let db=fallback,curL="PL",preds={},fans=[{n:"Alex (London)",m:"Arsenal's defensive organization gives them a slight edge in big home fixtures."},{n:"Marco (Madrid)",m:"Champions League nights always reward clinical counter-attacking teams."}];
 async function load(){
   try{const r=await fetch('data.json?t='+Date.now());if(r.ok)db=await r.json();}catch(e){}
   document.getElementById('upd').textContent="Last Auto-Sync: "+(db.updated||"Active");
@@ -107,51 +125,50 @@ async function load(){
 }
 function getL(){return db.leagues[curL]||db.leagues.PL||fallback.leagues.PL;}
 function renderAll(){
-  const L=getL();
+  const L=getL(),top=L.standings.slice(0,3),up=L.fixtures.filter(m=>m.status!=='FINISHED');
+  document.getElementById('pundit-list').innerHTML=`
+    <div class="art"><span class="tag">Tactical Desk</span><h3>${top[0]?.team||'Leaders'} Setting the Pace at the Top</h3><p>Commentator Note: With ${top[0]?.pts||0} points and a ${top[0]?.gd>=0?'+'+top[0]?.gd:top[0]?.gd} goal difference, ${top[0]?.team||'the leaders'} have shown remarkable consistency, while ${top[1]?.team||'challengers'} remain within striking distance.</p></div>
+    <div class="art"><span class="tag">Matchday Spotlight</span><h3>Key Turning Point: ${up[0]?up[0].home+' vs '+up[0].away:'Upcoming Showdown'}</h3><p>Analyst Take: Expect a tight tactical battle in midfield. Early transitions and set-piece discipline will likely decide who claims all three points.</p></div>`;
+  const nw=(db.news&&db.news.length)?db.news:fallback.news;
+  document.getElementById('news-list').innerHTML=nw.map(n=>`<div class="art"><span class="tag">${n.date||'News'}</span><h3>${n.title}</h3><p>${n.summary}</p></div>`).join('');
+  document.getElementById('prev-list').innerHTML=up.map(m=>{
+    const h=L.standings.find(x=>x.team===m.home)||{pos:'-',pts:0,gd:0},a=L.standings.find(x=>x.team===m.away)||{pos:'-',pts:0,gd:0};
+    return `<div class="art"><span class="tag">${m.date}</span><h3>${m.home} (#${h.pos}) vs ${m.away} (#${a.pos})</h3><p>Tactical Preview: ${m.home} enter with ${h.pts} pts (GD ${h.gd}), hosting ${m.away} (${a.pts} pts, GD ${a.gd}). Home advantage favors ${m.home}, though ${m.away}'s attacking pace makes a draw or narrow win realistic.</p></div>`;
+  }).join('')||'<p style="color:var(--mut)">All listed fixtures completed.</p>';
   document.getElementById('tbl-standings').innerHTML=`<tr><th>#</th><th>Club</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`+
     L.standings.map(r=>`<tr><td class="pos ${r.pos<=4?'ucl':r.pos>=18?'rel':''}">${r.pos}</td><td>${r.team}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gd>0?'+'+r.gd:r.gd}</td><td><b>${r.pts}</b></td></tr>`).join('');
-  document.getElementById('list-fixtures').innerHTML=L.fixtures.map(m=>`<div class="match"><div class="teams">${m.home} vs ${m.away}</div><div style="font-size:.78rem;color:var(--mut)">${m.date}</div><div class="score">${m.score}</div></div>`).join('')||'No fixtures listed';
-  const up=L.fixtures.filter(m=>m.status!=='FINISHED');
+  document.getElementById('list-fixtures').innerHTML=L.fixtures.map(m=>`<div class="match"><div class="teams">${m.home} vs ${m.away}</div><div style="font-size:.76rem;color:var(--mut)">${m.date}</div><div class="score">${m.score}</div></div>`).join('');
   document.getElementById('sim-matches').innerHTML=up.map((m,i)=>`<div class="match"><div class="teams">${m.home} vs ${m.away}</div><div class="sim-btns">
-    <button class="sbtn w ${preds[curL+i]==='H'?'sel':''}" onclick="setP(${i},'H')">1 (${m.home.slice(0,3)})</button>
-    <button class="sbtn d ${preds[curL+i]==='D'?'sel':''}" onclick="setP(${i},'D')">X (Draw)</button>
-    <button class="sbtn l ${preds[curL+i]==='A'?'sel':''}" onclick="setP(${i},'A')">2 (${m.away.slice(0,3)})</button>
-  </div></div>`).join('')||'<p style="color:var(--mut);font-size:.85rem">All listed fixtures completed.</p>';
+    <button class="sbtn w ${preds[curL+i]==='H'?'sel':''}" onclick="setP(${i},'H')">1</button>
+    <button class="sbtn d ${preds[curL+i]==='D'?'sel':''}" onclick="setP(${i},'D')">X</button>
+    <button class="sbtn l ${preds[curL+i]==='A'?'sel':''}" onclick="setP(${i},'A')">2</button>
+  </div></div>`).join('')||'<p style="color:var(--mut)">No upcoming fixtures to simulate.</p>';
   renderSimTable();
   document.getElementById('tbl-scorers').innerHTML=`<tr><th>#</th><th>Player</th><th>Club</th><th>Goals</th><th>Assists</th></tr>`+
     (L.scorers||[]).map((s,i)=>`<tr><td>${i+1}</td><td><b>${s.player}</b></td><td>${s.team}</td><td style="color:var(--acc)"><b>${s.goals}</b></td><td>${s.assists??'-'}</td></tr>`).join('');
   const opts=L.standings.map(r=>`<option value="${r.team}">${r.team}</option>`).join('');
   document.getElementById('tA').innerHTML=opts;document.getElementById('tB').innerHTML=opts;
   if(L.standings.length>1)document.getElementById('tB').selectedIndex=1;
-  renderH2H();
+  renderH2H();renderFans();
 }
 function setP(i,v){preds[curL+i]=preds[curL+i]===v?null:v;renderAll();}
 function resetSim(){Object.keys(preds).forEach(k=>{if(k.startsWith(curL))delete preds[k];});renderAll();}
 function renderSimTable(){
   const L=getL(),clone=JSON.parse(JSON.stringify(L.standings)),up=L.fixtures.filter(m=>m.status!=='FINISHED');
-  up.forEach((m,i)=>{
-    const p=preds[curL+i];if(!p)return;
-    const h=clone.find(x=>x.team===m.home),a=clone.find(x=>x.team===m.away);
-    if(h&&a){h.p++;a.p++;if(p==='H'){h.w++;h.pts+=3;h.gd++;a.l++;a.gd--;}else if(p==='A'){a.w++;a.pts+=3;a.gd++;h.l++;h.gd--;}else{h.d++;a.d++;h.pts++;a.pts++;}}
-  });
+  up.forEach((m,i)=>{const p=preds[curL+i];if(!p)return;const h=clone.find(x=>x.team===m.home),a=clone.find(x=>x.team===m.away);if(h&&a){h.p++;a.p++;if(p==='H'){h.w++;h.pts+=3;h.gd++;a.l++;a.gd--;}else if(p==='A'){a.w++;a.pts+=3;a.gd++;h.l++;h.gd--;}else{h.d++;a.d++;h.pts++;a.pts++;}}});
   clone.sort((a,b)=>b.pts-a.pts||b.gd-a.gd);
-  document.getElementById('tbl-sim').innerHTML=`<tr><th>Sim #</th><th>Club</th><th>MP</th><th>GD</th><th>Sim Pts</th></tr>`+
-        clone.map((r,idx)=>`<tr><td class="pos">${idx+1}</td><td>${r.team}</td><td>${r.p}</td><td>${r.gd>0?'+'+r.gd:r.gd}</td><td style="color:var(--acc)"><b>${r.pts}</b></td></tr>`).join('');
+  document.getElementById('tbl-sim').innerHTML=`<tr><th>Sim #</th><th>Club</th><th>MP</th><th>GD</th><th>Sim Pts</th></tr>`+clone.map((r,idx)=>`<tr><td class="pos">${idx+1}</td><td>${r.team}</td><td>${r.p}</td><td>${r.gd>0?'+'+r.gd:r.gd}</td><td style="color:var(--acc)"><b>${r.pts}</b></td></tr>`).join('');
 }
 function renderH2H(){
   const L=getL(),a=L.standings.find(x=>x.team===document.getElementById('tA').value),b=L.standings.find(x=>x.team===document.getElementById('tB').value);
   if(!a||!b)return;
-  document.getElementById('h2h-out').innerHTML=`<table><tr><th>Metric</th><th>${a.team}</th><th>${b.team}</th></tr>
-    <tr><td>League Rank</td><td>#${a.pos}</td><td>#${b.pos}</td></tr>
-    <tr><td>Points</td><td><b>${a.pts}</b></td><td><b>${b.pts}</b></td></tr>
-    <tr><td>Wins / Draws / Losses</td><td>${a.w}/${a.d}/${a.l}</td><td>${b.w}/${b.d}/${b.l}</td></tr>
-    <tr><td>Goal Difference</td><td>${a.gd}</td><td>${b.gd}</td></tr>
-    <tr><td>Points Per Game</td><td>${(a.pts/(a.p||1)).toFixed(2)}</td><td>${(b.pts/(b.p||1)).toFixed(2)}</td></tr></table>`;
+  document.getElementById('h2h-out').innerHTML=`<table><tr><th>Metric</th><th>${a.team}</th><th>${b.team}</th></tr><tr><td>Rank</td><td>#${a.pos}</td><td>#${b.pos}</td></tr><tr><td>Points</td><td><b>${a.pts}</b></td><td><b>${b.pts}</b></td></tr><tr><td>W/D/L</td><td>${a.w}/${a.d}/${a.l}</td><td>${b.w}/${b.d}/${b.l}</td></tr><tr><td>GD</td><td>${a.gd}</td><td>${b.gd}</td></tr></table>`;
 }
+function renderFans(){document.getElementById('fan-list').innerHTML=fans.map(f=>`<div class="art"><span class="tag">${f.n}</span><p>${f.m}</p></div>`).join('');}
+function addFan(){const n=document.getElementById('fnName').value.trim()||'Football Fan',m=document.getElementById('fnMsg').value.trim();if(!m)return;fans.unshift({n,m});document.getElementById('fnMsg').value='';renderFans();}
 document.querySelectorAll('#leagues .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#leagues .btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');curL=b.dataset.l;renderAll();});
 document.querySelectorAll('#tabs .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs .btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));b.classList.add('active');document.getElementById('p-'+b.dataset.t).classList.add('active');});
 load();
 </script>
 </body>
 </html>
-
