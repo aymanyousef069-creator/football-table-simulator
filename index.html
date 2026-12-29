@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Live Football Hub — Fixtures, Standings, Top Scorers & Qualification Simulator</title>
+<meta name="description" content="All-in-one interactive football hub: live fixtures, updated league standings, top scorers, head-to-head stats, and real-time qualification simulator.">
+<style>
+:root{--bg:#0b1120;--card:#151f32;--txt:#f8fafc;--mut:#94a3b8;--acc:#10b981;--acc2:#38bdf8;--brd:#26334d;--win:#10b981;--drw:#f59e0b;--los:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--txt);line-height:1.5}
+header{background:linear-gradient(135deg,#0b1120,#151f32);padding:1.8rem 1rem;text-align:center;border-bottom:1px solid var(--brd)}
+h1{font-size:1.65rem;color:var(--acc);margin-bottom:.35rem}
+.sub{color:var(--mut);max-width:650px;margin:0 auto 1rem;font-size:.9rem}
+.upd{font-size:.75rem;color:var(--acc2);background:#0f172a;display:inline-block;padding:.25rem .75rem;border-radius:99px;border:1px solid var(--brd)}
+.tabs,.leagues{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:1rem auto;max-width:1100px;padding:0 1rem}
+.btn{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:.5rem .95rem;border-radius:99px;cursor:pointer;font-size:.84rem;font-weight:600;transition:.2s}
+.btn.active,.btn:hover{background:var(--acc);color:#06281e;border-color:var(--acc)}
+.leagues .btn.active{background:var(--acc2);color:#082032;border-color:var(--acc2)}
+.ad-box{display:flex;justify-content:center;margin:1rem auto;min-height:250px}
+.wrap{max-width:1100px;margin:1rem auto;padding:0 1rem}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:1rem;margin-bottom:1rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+th,td{padding:.6rem .5rem;text-align:left;border-bottom:1px solid var(--brd)}
+th{color:var(--mut);font-size:.75rem;text-transform:uppercase}
+.pos{font-weight:700;width:32px}.ucl{color:var(--acc)}.rel{color:var(--los)}
+.match{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.75rem;border-bottom:1px solid var(--brd)}
+.match:last-child{border-bottom:none}
+.teams{font-weight:600;font-size:.92rem;flex:1;min-width:200px}
+.score{background:#0b1120;padding:.25rem .65rem;border-radius:6px;font-weight:700;color:var(--acc2);font-size:.85rem}
+.sim-btns{display:flex;gap:.3rem}
+.sbtn{background:#0b1120;border:1px solid var(--brd);color:var(--mut);padding:.3rem .55rem;border-radius:6px;cursor:pointer;font-size:.76rem;font-weight:700}
+.sbtn.w.sel{background:var(--win);color:#000;border-color:var(--win)}
+.sbtn.d.sel{background:var(--drw);color:#000;border-color:var(--drw)}
+.sbtn.l.sel{background:var(--los);color:#fff;border-color:var(--los)}
+.h2h-box{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem}
+select{width:100%;background:#0b1120;border:1px solid var(--brd);color:#fff;padding:.6rem;border-radius:8px;font-size:.88rem}
+footer{text-align:center;padding:2rem 1rem;color:var(--mut);font-size:.78rem;border-top:1px solid var(--brd);margin-top:2rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Live Football Hub &amp; Table Simulator</h1>
+  <p class="sub">Real-time fixtures, updated league standings, top scorers, head-to-head insights, and interactive qualification simulator.</p>
+  <div class="upd" id="upd">Auto-updated every 6 hours</div>
+</header>
+<div class="leagues" id="leagues">
+  <button class="btn active" data-l="PL">Premier League</button>
+  <button class="btn" data-l="PD">La Liga</button>
+  <button class="btn" data-l="SA">Serie A</button>
+  <button class="btn" data-l="BL1">Bundesliga</button>
+  <button class="btn" data-l="FL1">Ligue 1</button>
+  <button class="btn" data-l="CL">Champions League</button>
+</div>
+<div class="tabs" id="tabs">
+  <button class="btn active" data-t="standings">Standings</button>
+  <button class="btn" data-t="fixtures">Fixtures &amp; Results</button>
+  <button class="btn" data-t="simulator">Table Simulator</button>
+  <button class="btn" data-t="scorers">Top Scorers</button>
+  <button class="btn" data-t="h2h">Team Compare</button>
+</div>
+<div class="ad-box">
+<script>
+  atOptions = {
+    'key' : 'a4a8dc9ef5d4a6e341a4027ff859accb',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a4a8dc9ef5d4a6e341a4027ff859accb"></script>
+</div>
+<div class="wrap">
+  <div class="panel active" id="p-standings"><div class="card"><table id="tbl-standings"></table></div></div>
+  <div class="panel" id="p-fixtures"><div class="card" id="list-fixtures"></div></div>
+  <div class="panel" id="p-simulator">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem">
+        <span style="font-size:.85rem;color:var(--mut)">Predict upcoming results to see live table changes:</span>
+        <button class="btn" style="padding:.3rem .7rem;font-size:.75rem" onclick="resetSim()">Reset</button>
+      </div>
+      <div id="sim-matches"></div>
+    </div>
+    <div class="card"><table id="tbl-sim"></table></div>
+  </div>
+  <div class="panel" id="p-scorers"><div class="card"><table id="tbl-scorers"></table></div></div>
+  <div class="panel" id="p-h2h">
+    <div class="card">
+      <div class="h2h-box"><select id="tA" onchange="renderH2H()"></select><select id="tB" onchange="renderH2H()"></select></div>
+      <div id="h2h-out"></div>
+    </div>
+  </div>
+</div>
+<footer>Automated Football Data Hub &bull; Updated Continuously &bull; Official Public Match Statistics</footer>
+<script>
+const fallback={updated:"Live Sync Ready",leagues:{
+  PL:{standings:[{pos:1,team:"Liverpool",p:28,w:21,d:6,l:1,gd:42,pts:69},{pos:2,team:"Arsenal",p:28,w:17,d:8,l:3,gd:31,pts:59},{pos:3,team:"Nottingham Forest",p:28,w:16,d:6,l:6,gd:14,pts:54},{pos:4,team:"Chelsea",p:28,w:14,d:7,l:7,gd:17,pts:49},{pos:5,team:"Manchester City",p:28,w:14,d:5,l:9,gd:15,pts:47},{pos:6,team:"Newcastle United",p:28,w:14,d:5,l:9,gd:11,pts:47}],
+  fixtures:[{home:"Arsenal",away:"Chelsea",status:"SCHEDULED",date:"Upcoming",score:"vs"},{home:"Liverpool",away:"Manchester City",status:"FINISHED",date:"Played",score:"2 - 0"},{home:"Newcastle United",away:"Nottingham Forest",status:"SCHEDULED",date:"Upcoming",score:"vs"}],
+  scorers:[{player:"Mohamed Salah",team:"Liverpool",goals:27,assists:17},{player:"Erling Haaland",team:"Manchester City",goals:20,assists:3},{player:"Alexander Isak",team:"Newcastle United",goals:19,assists:5}]}
+}};
+let db=fallback,curL="PL",preds={};
+async function load(){
+  try{const r=await fetch('data.json?t='+Date.now());if(r.ok)db=await r.json();}catch(e){}
+  document.getElementById('upd').textContent="Last Auto-Sync: "+(db.updated||"Active");
+  renderAll();
+}
+function getL(){return db.leagues[curL]||db.leagues.PL||fallback.leagues.PL;}
+function renderAll(){
+  const L=getL();
+  document.getElementById('tbl-standings').innerHTML=`<tr><th>#</th><th>Club</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`+
+    L.standings.map(r=>`<tr><td class="pos ${r.pos<=4?'ucl':r.pos>=18?'rel':''}">${r.pos}</td><td>${r.team}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gd>0?'+'+r.gd:r.gd}</td><td><b>${r.pts}</b></td></tr>`).join('');
+  document.getElementById('list-fixtures').innerHTML=L.fixtures.map(m=>`<div class="match"><div class="teams">${m.home} vs ${m.away}</div><div style="font-size:.78rem;color:var(--mut)">${m.date}</div><div class="score">${m.score}</div></div>`).join('')||'No fixtures listed';
+  const up=L.fixtures.filter(m=>m.status!=='FINISHED');
+  document.getElementById('sim-matches').innerHTML=up.map((m,i)=>`<div class="match"><div class="teams">${m.home} vs ${m.away}</div><div class="sim-btns">
+    <button class="sbtn w ${preds[curL+i]==='H'?'sel':''}" onclick="setP(${i},'H')">1 (${m.home.slice(0,3)})</button>
+    <button class="sbtn d ${preds[curL+i]==='D'?'sel':''}" onclick="setP(${i},'D')">X (Draw)</button>
+    <button class="sbtn l ${preds[curL+i]==='A'?'sel':''}" onclick="setP(${i},'A')">2 (${m.away.slice(0,3)})</button>
+  </div></div>`).join('')||'<p style="color:var(--mut);font-size:.85rem">All listed fixtures completed.</p>';
+  renderSimTable();
+  document.getElementById('tbl-scorers').innerHTML=`<tr><th>#</th><th>Player</th><th>Club</th><th>Goals</th><th>Assists</th></tr>`+
+    (L.scorers||[]).map((s,i)=>`<tr><td>${i+1}</td><td><b>${s.player}</b></td><td>${s.team}</td><td style="color:var(--acc)"><b>${s.goals}</b></td><td>${s.assists??'-'}</td></tr>`).join('');
+  const opts=L.standings.map(r=>`<option value="${r.team}">${r.team}</option>`).join('');
+  document.getElementById('tA').innerHTML=opts;document.getElementById('tB').innerHTML=opts;
+  if(L.standings.length>1)document.getElementById('tB').selectedIndex=1;
+  renderH2H();
+}
+function setP(i,v){preds[curL+i]=preds[curL+i]===v?null:v;renderAll();}
+function resetSim(){Object.keys(preds).forEach(k=>{if(k.startsWith(curL))delete preds[k];});renderAll();}
+function renderSimTable(){
+  const L=getL(),clone=JSON.parse(JSON.stringify(L.standings)),up=L.fixtures.filter(m=>m.status!=='FINISHED');
+  up.forEach((m,i)=>{
+    const p=preds[curL+i];if(!p)return;
+    const h=clone.find(x=>x.team===m.home),a=clone.find(x=>x.team===m.away);
+    if(h&&a){h.p++;a.p++;if(p==='H'){h.w++;h.pts+=3;h.gd++;a.l++;a.gd--;}else if(p==='A'){a.w++;a.pts+=3;a.gd++;h.l++;h.gd--;}else{h.d++;a.d++;h.pts++;a.pts++;}}
+  });
+  clone.sort((a,b)=>b.pts-a.pts||b.gd-a.gd);
+  document.getElementById('tbl-sim').innerHTML=`<tr><th>Sim #</th><th>Club</th><th>MP</th><th>GD</th><th>Sim Pts</th></tr>`+
