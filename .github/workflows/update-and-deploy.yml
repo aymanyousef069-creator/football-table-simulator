@@ -18,16 +18,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch Live Football Data
+      - name: Fetch Live Football Data & News
         env:
           API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
           python3 - << 'EOF'
-          import os, json, urllib.request, datetime
+          import os, json, urllib.request, datetime, xml.etree.ElementTree as ET, re
 
           key = os.environ.get("API_KEY", "").strip()
           leagues = ["PL", "PD", "SA", "BL1", "FL1", "CL"]
-          out = {"updated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "leagues": {}}
+          out = {"updated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "leagues": {}, "news": []}
 
           def get_json(url):
               req = urllib.request.Request(url, headers={"X-Auth-Token": key})
@@ -85,7 +85,20 @@ jobs:
               except Exception as e:
                   print(f"Skip {code}: {e}")
 
-          if out["leagues"]:
+          try:
+              rss_req = urllib.request.Request("https://bbci.co.uk", headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(rss_req, timeout=15) as r:
+                  root = ET.fromstring(r.read().decode("utf-8", errors="ignore"))
+                  for item in root.findall(".//item")[:15]:
+                      title = (item.findtext("title") or "").strip()
+                      desc = re.sub(r"<[^>]+>", "", (item.findtext("description") or "")).strip()
+                      pub = (item.findtext("pubDate") or "")[:16]
+                      if title:
+                          out["news"].append({"title": title, "summary": desc, "date": pub})
+          except Exception as e:
+              print(f"RSS skip: {e}")
+
+          if out["leagues"] or out["news"]:
               with open("data.json", "w", encoding="utf-8") as f:
                   json.dump(out, f, ensure_ascii=False)
           EOF
@@ -96,7 +109,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if [ -f data.json ]; then
             git add data.json
-            git commit -m "Auto-update football stats" || true
+            git commit -m "Auto-update football stats & news" || true
             git push || true
           fi
 
